@@ -41,9 +41,9 @@ formulario.addEventListener("submit", async function (evento) {
 
         const resultado = await respuesta.json();
 
-        if (resultado.success !== true) {
+        if (resultado.exito !== true) {
             throw new Error(
-                resultado.message || "No se pudo guardar el comentario."
+                resultado.error || "No se pudo guardar el comentario."
             );
         }
     } catch (error) {

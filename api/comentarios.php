@@ -37,8 +37,8 @@ $metodo = $_SERVER['REQUEST_METHOD'];
         if ($nombre === '' || $mensaje === '') {
             http_response_code(400);
             echo json_encode([
-                'success' => false,
-                'message' => 'Todos los campos son obligatorios.'
+                'exito' => false,
+                'error' => 'Todos los campos son obligatorios.'
             ]);
             exit;
         }
@@ -47,13 +47,17 @@ $metodo = $_SERVER['REQUEST_METHOD'];
         $stmt = $pdo->prepare("INSERT INTO comentarios (nombre, mensaje, fecha) VALUES (?, ?, ?)");
         $stmt->execute([$nombre, $mensaje, $fecha]);
 
-        echo json_encode(['success' => true]);
+        echo json_encode(['exito' => true, 'mensaje' => 'Comentario guardado correctamente.']);
         exit;
     }
 
+    http_response_code(405);
+    echo json_encode(['exito' => false, 'error' => 'Método no permitido.']);
+    exit;
+
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Error de conexión con la base de datos']);
+    echo json_encode(['exito' => false, 'error' => 'Error de conexión con la base de datos']);
     exit;
 }
 ?>
